@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alwaha service | خدمة الصيانة وتلقي طلبات الأعطال</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - IBM Plex Sans Arabic & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jetBlack: '#09090b',
+                        darkCharcoal: '#18181b',
+                        crimsonRed: '#dc2626',
+                        brightRed: '#ef4444'
+                    },
+                    fontFamily: {
+                        arabic: ['IBM Plex Sans Arabic', 'sans-serif'],
+                        brand: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #ffffff;
+            color: #09090b;
+            padding-bottom: 72px; /* Space for mobile horizontal bar */
+            letter-spacing: -0.01em;
+        }
+        @media (min-width: 1024px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        .brand-logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .heading-display {
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: subtleFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+        }
+        .animate-pulse-red {
+            animation: pulseRed 2.2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f4f4f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #09090b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-white text-zinc-950 antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- MAIN HEADER NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-zinc-950 via-zinc-900 to-red-600 text-white flex items-center justify-center shadow-lg shadow-red-900/15 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-zinc-950 leading-none brand-logo-text" dir="ltr">alwaha <span class="text-red-600">service</span></span>
+                    <span class="text-xs text-zinc-600 font-semibold mt-1 block">خدمات الصيانة وتلقي بلاغات الأعطال</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 font-semibold text-zinc-800 text-sm">
+                <a href="#booking-section" class="hover:text-red-600 transition-colors">حجز طلب صيانة</a>
+                <a href="#appliances-section" class="hover:text-red-600 transition-colors">الأجهزة المنزلية</a>
+                <a href="#gallery-section" class="hover:text-red-600 transition-colors">معرض الصيانة</a>
+                <a href="#disclaimer-section" class="hover:text-red-600 transition-colors">عن المركز</a>
+                <a href="#faq-section" class="hover:text-red-600 transition-colors">سؤال وجواب</a>
+                <a href="#contact-section" class="hover:text-red-600 transition-colors">التواصل والخدمة</a>
+            </nav>
+
+            <!-- Direct Hotline Top CTA -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:19081" class="flex items-center gap-2.5 bg-zinc-950 hover:bg-red-600 text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold text-base sm:text-lg shadow-md transition-all border-b-2 border-red-600">
+                    <i class="fa-solid fa-phone-volume text-red-500"></i>
+                    <span class="font-mono tracking-wider">19081</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HORIZONTAL CONTACT NUMBERS BAR -->
+    <div class="bg-zinc-100 border-b border-zinc-200 py-3 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+
+                <!-- 1. الخط الساخن -->
+                <a href="tel:19081" class="flex items-center justify-between bg-zinc-950 hover:bg-zinc-900 text-white px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all border border-red-600/50">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-white shrink-0">
+                            <i class="fa-solid fa-headset text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-red-300 font-semibold leading-none">الخط الساخن</span>
+                            <span class="text-base font-bold font-mono tracking-wider text-white">19081</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2. واتساب -->
+                <a href="https://wa.me/201102670999?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B7%D9%84%D8%A8%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" class="flex items-center justify-between bg-red-600 hover:bg-red-700 text-white px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-white text-red-600 flex items-center justify-center shrink-0">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-red-100 font-semibold leading-none">واتساب الحجز</span>
+                            <span class="text-xs sm:text-sm font-bold font-mono dir-ltr">01102670999</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3. موبايل 1 -->
+                <a href="tel:01035703366" class="flex items-center justify-between bg-zinc-900 hover:bg-red-600 text-white px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all border border-zinc-800">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-red-600/20 text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-zinc-400 font-semibold leading-none">موبايل 1</span>
+                            <span class="text-xs sm:text-sm font-bold font-mono dir-ltr">01035703366</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 4. موبايل 2 -->
+                <a href="tel:01226439866" class="flex items-center justify-between bg-white hover:bg-red-50 text-zinc-950 px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all border border-zinc-300">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-zinc-500 font-semibold leading-none">موبايل 2</span>
+                            <span class="text-xs sm:text-sm font-bold font-mono dir-ltr">01226439866</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 5. موبايل 3 -->
+                <a href="tel:01227435877" class="flex items-center justify-between bg-zinc-900 hover:bg-red-600 text-white px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all border border-zinc-800">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-red-600/20 text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-phone-volume text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-zinc-400 font-semibold leading-none">موبايل 3</span>
+                            <span class="text-xs sm:text-sm font-bold font-mono dir-ltr">01227435877</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 6. موبايل 4 -->
+                <a href="tel:01035604477" class="flex items-center justify-between bg-white hover:bg-red-50 text-zinc-950 px-3.5 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all border border-zinc-300">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-headset text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-zinc-500 font-semibold leading-none">موبايل 4</span>
+                            <span class="text-xs sm:text-sm font-bold font-mono dir-ltr">01035604477</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: HERO SECTION -->
+    <section class="relative bg-gradient-to-b from-white via-zinc-50 to-white pt-10 pb-16 lg:py-16 overflow-hidden border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Right Content Column -->
+                <div class="lg:col-span-6 text-right space-y-6">
+
+                    <!-- Service Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 bg-zinc-950 text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold shadow-sm border border-zinc-800">
+                        <i class="fa-solid fa-wrench text-red-500"></i>
+                        <span><span class="brand-logo-text font-extrabold text-red-500" dir="ltr">alwaha service</span> — استقبال البلاغات على مدار 24 ساعة</span>
+                    </div>
+
+                    <!-- Main Requested Top Headline -->
+                    <h1 class="text-3xl sm:text-5xl font-bold text-zinc-950 heading-display">
+                        خدمة الصيانة <span class="text-transparent bg-clip-text bg-gradient-to-l from-zinc-950 via-red-700 to-red-600">وتلقي طلبات الأعطال</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-700 font-normal leading-relaxed">
+                        نوفر في <strong class="text-zinc-950 brand-logo-text font-extrabold" dir="ltr">alwaha <span class="text-red-600">service</span></strong> خدمات الفحص الفني الدقيق والصيانة والتجديد الشامل لجميع الأجهزة المنزلية داخل المنزل بأيدي مهندسين وفنيين متخصصين مع ضمان فعلي على الإصلاح.
+                    </p>
+
+                    <!-- Quick Highlights Box -->
+                    <div class="bg-red-50/70 border-r-4 border-red-600 p-4 rounded-2xl shadow-sm">
+                        <p class="text-xs sm:text-sm text-zinc-900 font-medium leading-relaxed">
+                            <i class="fa-solid fa-bolt text-red-600 ml-1.5"></i>
+                            استجابة سريعة للزيارات المنزلية، فحص إلكتروني شامل، وقطع غيار مطابقة للمواصفات مع ضمان مكتوب على كافة أعمال الصيانة.
+                        </p>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="#booking-section" class="bg-red-600 hover:bg-red-700 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg shadow-red-600/25 flex items-center gap-3 transition-all hover:-translate-y-0.5 animate-pulse-red">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>حجز طلب صيانة الآن</span>
+                        </a>
+                        <a href="#appliances-section" class="bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-screwdriver-wrench text-red-500"></i>
+                            <span>تصفح الأجهزة المنزلية</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Left Multi-Photo Maintenance Grid -->
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                        <!-- Photo 1 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="فني صيانة أجهزة منزلية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">فحص إلكتروني دقيق</span>
+                            </div>
+                        </div>
+                        <!-- Photo 2 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="صيانة الثلاجات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">صيانة الثلاجات</span>
+                            </div>
+                        </div>
+                        <!-- Photo 3 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80" alt="صيانة الغسالات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">صيانة الغسالات</span>
+                            </div>
+                        </div>
+                        <!-- Photo 4 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="صيانة الأفران والبوتاجازات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">الأفران والبوتاجازات</span>
+                            </div>
+                        </div>
+                        <!-- Photo 5 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80" alt="قياس الدوائر الإلكترونية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">تشخيص الأعطال</span>
+                            </div>
+                        </div>
+                        <!-- Photo 6 -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-md border border-zinc-200 h-44 group">
+                            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="أدوات الصيانة والتجديد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-white text-xs font-semibold">تجهيزات متكاملة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE WHATSAPP BOOKING FORM -->
+    <section id="booking-section" class="py-16 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="bg-gradient-to-br from-zinc-950 via-zinc-900 to-black text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-red-600/30 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-red-600/15 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-72 h-72 bg-red-800/15 rounded-full blur-3xl"></div>
+
+                <div class="text-center mb-8 relative z-10">
+                    <span class="inline-flex items-center gap-2 bg-red-600/20 text-red-400 border border-red-500/40 px-4 py-1.5 rounded-full text-xs font-semibold mb-3">
+                        <i class="fa-brands fa-whatsapp text-base"></i> استقبال البلاغات الفوري
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white heading-display">حجز طلب صيانة عبر الواتساب</h2>
+                    <p class="text-zinc-300 text-sm sm:text-base mt-2 font-normal">
+                        املأ بيانات الجهاز والعطل، وسيتم تحويلك مباشرة إلى محادثة الواتساب على الرقم <span class="text-red-400 font-bold font-mono dir-ltr">01102670999</span> لتأكيد الموعد
+                    </p>
+                </div>
+
+                <form id="whatsappBookingForm" onsubmit="sendToWhatsApp(event)" class="space-y-5 relative z-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                        <!-- Customer Name -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-200 mb-2">الاسم بالكامل <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400">
+                                    <i class="fa-solid fa-user text-sm"></i>
+                                </span>
+                                <input type="text" id="custName" required placeholder="أدخل اسمك الكريم" class="w-full pr-10 pl-4 py-3.5 bg-zinc-900/95 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Customer Phone -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-200 mb-2">رقم الهاتف للتواصل <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400">
+                                    <i class="fa-solid fa-phone text-sm"></i>
+                                </span>
+                                <input type="tel" id="custPhone" required placeholder="مثال: 01012345678" class="w-full pr-10 pl-4 py-3.5 bg-zinc-900/95 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-all text-right">
+                            </div>
+                        </div>
+
+                        <!-- Appliance Type -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-200 mb-2">نوع الجهاز المطلوب صيانته <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400">
+                                    <i class="fa-solid fa-plug text-sm"></i>
+                                </span>
+                                <select id="applianceType" required class="w-full pr-10 pl-4 py-3.5 bg-zinc-900/95 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-all appearance-none cursor-pointer">
+                                    <option value="" disabled selected>اختر نوع الجهاز المنزلي</option>
+                                    <option value="ثلاجات">ثلاجات</option>
+                                    <option value="غسالات ملابس">غسالات ملابس</option>
+                                    <option value="ديب فريزر">ديب فريزر</option>
+                                    <option value="غسالات أطباق">غسالات أطباق</option>
+                                    <option value="مجففات">مجففات (دراير)</option>
+                                    <option value="سخانات">سخانات مياه</option>
+                                    <option value="بوتاجازات وأفران">بوتاجازات وأفران</option>
+                                    <option value="تكييفات">تكييفات</option>
+                                </select>
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-zinc-400">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Governorate / Area -->
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-200 mb-2">المحافظة / المنطقة <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400">
+                                    <i class="fa-solid fa-location-dot text-sm"></i>
+                                </span>
+                                <input type="text" id="custLocation" required placeholder="مثال: القاهرة / الجيزة / مدينة نصر" class="w-full pr-10 pl-4 py-3.5 bg-zinc-900/95 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-all">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Issue Description -->
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-200 mb-2">وصف المشكلة أو العطل <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <textarea id="custIssue" rows="3" required placeholder="اشرح العطل باختصار (مثال: ضعف التبريد / توقف العصر / تسريب مياه)..." class="w-full p-4 bg-zinc-900/95 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-all"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold py-4 px-6 rounded-2xl shadow-xl shadow-red-950/60 flex items-center justify-center gap-3 text-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>حجز طلب صيانة</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: APPLIANCES SECTION WITH HASH-ROUTED SEPARATE PAGES -->
+    <section id="appliances-section" class="py-16 bg-zinc-50 border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-600 font-bold text-xs sm:text-sm tracking-wide block mb-1.5">أقسام الصيانة والتجديد</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-zinc-950 heading-display">الأجهزة المنزلية التي نقوم بصيانتها</h2>
+                <p class="text-zinc-600 mt-2.5 font-normal text-sm sm:text-base">اضغط على أي جهاز لفتح صفحته المنفصلة والاطلاع على تفاصيل الإصلاح والتجديد</p>
+            </div>
+
+            <!-- Appliances Grid (8 Appliances) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- 1. الثلاجات -->
+                <a href="#refrigerators" onclick="openApplianceModal('refrigerators')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="صيانة الثلاجات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-snowflake text-red-500"></i> ثلاجات
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">صيانة وتجديد الثلاجات</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">إصلاح أعطال التبريد، شحن الفريون، تغيير الكمبروسر، وضبط الثرموستات لكافة الأنواع.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2. غسالات الملابس -->
+                <a href="#washing-machines" onclick="openApplianceModal('washing-machines')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80" alt="صيانة غسالات الملابس" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-soap text-red-500"></i> غسالات ملابس
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">غسالات الملابس</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">حل مشاكل العصر، عدم سحب المياه، الاهتزاز، وعطل طلمبة الطرد والكارت الإلكتروني.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3. الديب فريزر -->
+                <a href="#deep-freezers" onclick="openApplianceModal('deep-freezers')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80" alt="صيانة الديب فريزر" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-icicles text-red-500"></i> ديب فريزر
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">صيانة الديب فريزر</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">معالجة تراكم الثلج، توقف التجميد، تغيير حساسات الحرارة، وتجديد العازل الخارجي.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 4. غسالات الأطباق -->
+                <a href="#dishwashers" onclick="openApplianceModal('dishwashers')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1585837575652-267c041d77d4?auto=format&fit=crop&w=600&q=80" alt="صيانة غسالات الأطباق" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-kitchen-set text-red-500"></i> غسالات أطباق
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">غسالات الأطباق</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">إصلاح انسداد الرشاشات، تسريب المياه، عدم تسخين الماء، وتغيير المضخات.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 5. المجففات (دراير) -->
+                <a href="#dryers" onclick="openApplianceModal('dryers')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&q=80" alt="صيانة المجففات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-wind text-red-500"></i> مجففات
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">صيانة المجففات</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">معالجة توقف التجفيف، تغيير السيور، إصلاح السخانات الحرارية والمحركات.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 6. السخانات -->
+                <a href="#heaters" onclick="openApplianceModal('heaters')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=600&q=80" alt="صيانة السخانات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire text-red-500"></i> سخانات
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">سخانات المياه</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">صيانة سخانات الغاز والكهرباء، تغيير الهيتر، ضبط صمام الأمان وتغيير الحساسات.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 7. البوتاجازات والأفران -->
+                <a href="#ovens" onclick="openApplianceModal('ovens')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="صيانة البوتاجازات والأفران" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire-burner text-red-500"></i> بوتاجازات وأفران
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">البوتاجازات والأفران</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">تسليك فونيات الغاز، صيانة الشواية، تغيير مفصلات الأبواب، وإصلاح الإشعال الذاتي.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 8. التكييفات -->
+                <a href="#air-conditioners" onclick="openApplianceModal('air-conditioners')" class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-zinc-200 hover:border-red-500/50 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1631545806609-c2b999c8f4c6?auto=format&fit=crop&w=600&q=80" alt="صيانة التكييفات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 right-3 bg-zinc-950 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-fan text-red-500"></i> تكييفات
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-950 group-hover:text-red-600 transition-colors">صيانة التكييفات</h3>
+                            <p class="text-xs text-zinc-600 mt-2 line-clamp-2 leading-relaxed">تنظيف الوحدات الداخلية والخارجية، شحن الفريون، وإصلاح أعطال التبريد والكارت.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-red-600 font-semibold text-sm">
+                            <span>فتح صفحة الجهاز</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: MIDDLE OF PAGE STRONG INDEPENDENT CENTER BANNER -->
+    <section id="disclaimer-section" class="py-12 bg-zinc-100 border-y border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-zinc-950 shadow-xl flex flex-col md:flex-row items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-zinc-950 text-red-500 flex items-center justify-center shrink-0 shadow-lg text-3xl">
+                    <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <div class="text-center md:text-right flex-1">
+                    <h3 class="text-xl font-bold text-zinc-950 mb-2">تنويه هام: نحن مركز صيانة وتجديد مستقل (<span class="brand-logo-text font-extrabold text-red-600" dir="ltr">alwaha service</span>)</h3>
+                    <p class="text-zinc-700 text-sm sm:text-base font-normal leading-relaxed">
+                        نود التأكيد لعملائنا الكرام أن <span class="text-zinc-950 font-extrabold brand-logo-text" dir="ltr">alwaha service</span> هو مركز صيانة وتجديد مستقل تماماً للأجهزة المنزلية، ولسنا تابعين لأي شركة مصنعة أو جهة توزيع، ونقدم خدماتنا بشكل مستقل وبأعلى معايير الجودة والشفافية.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="tel:19081" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-xl text-sm shadow-md flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>الخط الساخن: 19081</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery-section" class="py-16 bg-white border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-600 font-bold text-xs sm:text-sm tracking-wide block mb-1.5">صور من أعمالنا الميدانية</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-zinc-950 heading-display">معرض الفحص والصيانة والتجديد</h2>
+                <p class="text-zinc-600 mt-2.5 font-normal text-sm sm:text-base">نعتمد على أحدث أجهزة القياس والفحص الإلكتروني لإعادة الأجهزة المنزلية للعمل بأعلى كفاءة</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Photo 1 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="فحص الدوائر الإلكترونية للأجهزة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">تشخيص دقيق</span>
+                        <h3 class="text-lg font-bold text-white">فحص الكروت والدوائر الإلكترونية</h3>
+                        <p class="text-xs text-zinc-300 mt-1">أجهزة قياس رقمية لتحديد العطل بدقة متناهية.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Photo 2 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="معدات الصيانة والتجديد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-zinc-900 border border-red-500/40 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">تجهيزات متكاملة</span>
+                        <h3 class="text-lg font-bold text-white">أدوات ومعدات صيانة حديثة</h3>
+                        <p class="text-xs text-zinc-300 mt-1">فنيون مجهزون لإنهاء الإصلاح في نفس الزيارة.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Photo 3 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80" alt="اختبار كفاءة الأجهزة بعد التجديد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">اختبار الجودة</span>
+                        <h3 class="text-lg font-bold text-white">تجربة شاملة قبل التسليم</h3>
+                        <p class="text-xs text-zinc-300 mt-1">التأكد من استقرار الأداء ودرجات التبريد والتسخين.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Photo 4 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="صيانة التوصيلات الكهربائية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-zinc-900 border border-red-500/40 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">أمان كهربائي</span>
+                        <h3 class="text-lg font-bold text-white">فحص الضفائر والتوصيلات</h3>
+                        <p class="text-xs text-zinc-300 mt-1">تأمين الدوائر الكهربائية لمنع أي التماس أو تلف.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Photo 5 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80" alt="مهندسو الصيانة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">خبرة هندسية</span>
+                        <h3 class="text-lg font-bold text-white">فريق عمل مدرب ومؤهل</h3>
+                        <p class="text-xs text-zinc-300 mt-1">تعامل راقٍ وسرعة في إنجاز مهام الصيانة المنزلية.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Photo 6 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-zinc-200 h-64 group">
+                    <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=800&q=80" alt="تجديد الأجهزة المنزلية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/35 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-zinc-900 border border-red-500/40 text-white text-xs font-semibold px-3 py-1 rounded-lg w-fit mb-2">تجديد شامل</span>
+                        <h3 class="text-lg font-bold text-white">إعادة تأهيل وتجديد الأجهزة</h3>
+                        <p class="text-xs text-zinc-300 mt-1">استعادة الكفاءة التشغيلية الكاملة للأجهزة القديمة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FAQ SECTION -->
+    <section id="faq-section" class="py-16 bg-zinc-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-red-600 font-bold text-xs sm:text-sm tracking-wide block mb-1.5">سؤال وجواب</span>
+                <h2 class="text-3xl font-bold text-zinc-950 heading-display">الأسئلة الشائعة حول خدمات الصيانة</h2>
+                <p class="text-zinc-600 text-sm mt-2.5 font-normal">إجابات واضحة ومباشرة عن آلية العمل وحجز طلبات الأعطال في <span class="brand-logo-text font-bold text-zinc-900" dir="ltr">alwaha service</span></p>
+            </div>
+
+            <div class="space-y-4">
+
+                <!-- FAQ Item 1 -->
+                <div class="border border-zinc-200 rounded-2xl overflow-hidden transition-all bg-white">
+                    <button onclick="toggleFaq(1)" class="w-full p-5 text-right font-bold text-zinc-950 flex items-center justify-between gap-4 hover:text-red-600 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-red-600"></i>
+                            <span>ما هي سرعة الاستجابة ووصول الفني للزيارة؟</span>
+                        </span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-zinc-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden p-5 pt-0 text-zinc-700 text-sm font-normal leading-relaxed border-t border-zinc-100 bg-white">
+                        نحرص على تقديم أسرع خدمة؛ حيث يتم تحديد الموعد المناسب معك فور التواصل على الخط الساخن <strong class="text-zinc-950">19081</strong> أو عبر الواتساب، ويصل الفني المختص في الغالب خلال 24 ساعة من تسجيل البلاغ.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-zinc-200 rounded-2xl overflow-hidden transition-all bg-white">
+                    <button onclick="toggleFaq(2)" class="w-full p-5 text-right font-bold text-zinc-950 flex items-center justify-between gap-4 hover:text-red-600 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-red-600"></i>
+                            <span>هل يتم توفير قطع غيار أثناء عملية الإصلاح؟</span>
+                        </span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-zinc-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden p-5 pt-0 text-zinc-700 text-sm font-normal leading-relaxed border-t border-zinc-100 bg-white">
+                        نعم، نقوم بتوفير قطع الغيار المطابقة للمواصفات القياسية للجهاز مع اختبارها وتجربتها بالكامل أمام العميل لضمان كفاءة عمل الجهاز واستقراره.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-zinc-200 rounded-2xl overflow-hidden transition-all bg-white">
+                    <button onclick="toggleFaq(3)" class="w-full p-5 text-right font-bold text-zinc-950 flex items-center justify-between gap-4 hover:text-red-600 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-red-600"></i>
+                            <span>هل تتم الصيانة في المنزل أم في الورشة؟</span>
+                        </span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-zinc-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden p-5 pt-0 text-zinc-700 text-sm font-normal leading-relaxed border-t border-zinc-100 bg-white">
+                        أكثر من 90% من عمليات الصيانة تتم منزلياً بالكامل دون الحاجة لنقل الجهاز. وفي حالات التجديد الشامل أو الأعطال المعقدة، يتم نقل الجهاز بمعرفتنا للورش الفنية وإعادة تسليمه بحالة ممتازة.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-zinc-200 rounded-2xl overflow-hidden transition-all bg-white">
+                    <button onclick="toggleFaq(4)" class="w-full p-5 text-right font-bold text-zinc-950 flex items-center justify-between gap-4 hover:text-red-600 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-red-600"></i>
+                            <span>هل توجد شهادة ضمان على أعمال الصيانة والتجديد؟</span>
+                        </span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-zinc-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden p-5 pt-0 text-zinc-700 text-sm font-normal leading-relaxed border-t border-zinc-100 bg-white">
+                        بالتأكيد، يحصل العميل على وثيقة ضمان مباشرة من مركز <span class="brand-logo-text font-bold" dir="ltr">alwaha service</span> على جميع الأجزاء التي تم إصلاحها أو استبدالها لضمان راحة البال التامة.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="border border-zinc-200 rounded-2xl overflow-hidden transition-all bg-white">
+                    <button onclick="toggleFaq(5)" class="w-full p-5 text-right font-bold text-zinc-950 flex items-center justify-between gap-4 hover:text-red-600 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-question text-red-600"></i>
+                            <span>ما هي أوقات العمل الرسمية للتواصل؟</span>
+                        </span>
+                        <i id="faq-icon-5" class="fa-solid fa-chevron-down text-zinc-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-5" class="hidden p-5 pt-0 text-zinc-700 text-sm font-normal leading-relaxed border-t border-zinc-100 bg-white">
+                        استقبال بلاغات الصيانة والاستفسارات متاح على مدار 24 ساعة طوال أيام الأسبوع عبر الخط الساخن <strong>19081</strong> والواتساب <strong>01102670999</strong>.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT US & COVERAGE SECTION -->
+    <section id="contact-section" class="py-16 bg-zinc-950 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-500 font-bold text-xs sm:text-sm tracking-wide block mb-1.5">تواصل معنا</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white heading-display">نطاق الخدمة وأرقام التواصل المباشرة</h2>
+                <p class="text-zinc-300 text-sm mt-2.5 font-normal">يسعدنا استقبال اتصالاتكم واستفساراتكم على جميع خطوط الخدمة على مدار الساعة</p>
+            </div>
+
+            <!-- Numbers Grid & Coverage -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+                <!-- Phone Numbers Box -->
+                <div class="bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-zinc-800 shadow-xl">
+                    <h3 class="text-xl font-bold text-red-500 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> خطوط الاتصال المباشرة
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Hotline -->
+                        <a href="tel:19081" class="col-span-1 sm:col-span-2 bg-gradient-to-r from-black to-zinc-900 p-4 rounded-2xl flex items-center justify-between border border-red-600/60 hover:scale-[1.01] transition-transform">
+                            <div>
+                                <span class="text-xs text-zinc-300 block font-semibold">الخط الساخن الموحد</span>
+                                <span class="text-2xl font-bold text-red-500 font-mono">19081</span>
+                            </div>
+                            <span class="bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-sm">اتصل الآن</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/201102670999" target="_blank" class="bg-red-950/50 hover:bg-red-900/60 p-4 rounded-2xl flex items-center justify-between border border-red-600/40 transition-colors">
+                            <div>
+                                <span class="text-xs text-red-300 block font-semibold">واتساب حجز صيانة</span>
+                                <span class="text-base font-bold font-mono dir-ltr text-right text-white">01102670999</span>
+                            </div>
+                            <i class="fa-brands fa-whatsapp text-2xl text-red-400"></i>
+                        </a>
+
+                        <!-- Direct 1 -->
+                        <a href="tel:01035703366" class="bg-zinc-800/80 hover:bg-zinc-800 p-4 rounded-2xl flex items-center justify-between border border-zinc-700 transition-colors">
+                            <div>
+                                <span class="text-xs text-zinc-400 block font-semibold">الدعم الفني</span>
+                                <span class="text-base font-bold font-mono dir-ltr text-right text-white">01035703366</span>
+                            </div>
+                            <i class="fa-solid fa-mobile-screen text-red-500 text-xl"></i>
+                        </a>
+
+                        <!-- Direct 2 -->
+                        <a href="tel:01226439866" class="bg-zinc-800/80 hover:bg-zinc-800 p-4 rounded-2xl flex items-center justify-between border border-zinc-700 transition-colors">
+                            <div>
+                                <span class="text-xs text-zinc-400 block font-semibold">موبايل مباشر</span>
+                                <span class="text-base font-bold font-mono dir-ltr text-right text-white">01226439866</span>
+                            </div>
+                            <i class="fa-solid fa-phone text-red-500 text-xl"></i>
+                        </a>
+
+                        <!-- Direct 3 -->
+                        <a href="tel:01227435877" class="bg-zinc-800/80 hover:bg-zinc-800 p-4 rounded-2xl flex items-center justify-between border border-zinc-700 transition-colors">
+                            <div>
+                                <span class="text-xs text-zinc-400 block font-semibold">خدمة العملاء</span>
+                                <span class="text-base font-bold font-mono dir-ltr text-right text-white">01227435877</span>
+                            </div>
+                            <i class="fa-solid fa-headset text-red-500 text-xl"></i>
+                        </a>
+
+                        <!-- Direct 4 -->
+                        <a href="tel:01035604477" class="bg-zinc-800/80 hover:bg-zinc-800 p-4 rounded-2xl flex items-center justify-between border border-zinc-700 transition-colors col-span-1 sm:col-span-2">
+                            <div>
+                                <span class="text-xs text-zinc-400 block font-semibold">خط البلاغات السريعة</span>
+                                <span class="text-base font-bold font-mono dir-ltr text-right text-white">01035604477</span>
+                            </div>
+                            <i class="fa-solid fa-bolt text-red-500 text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coverage Box (Egypt Only) -->
+                <div class="flex flex-col justify-between gap-4">
+
+                    <!-- Egypt Branch -->
+                    <div class="bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-zinc-800 shadow-xl flex-1 flex flex-col justify-between">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 font-bold text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-red-400 font-bold">نطاق التغطية والخدمة</span>
+                                <h4 class="text-xl font-bold text-white mt-1">القاهرة الكبرى والجيزة والمحافظات</h4>
+                                <p class="text-zinc-300 text-sm mt-2 leading-relaxed font-normal">
+                                    تغطية شاملة لجميع أحياء ومناطق القاهرة الكبرى والجيزة بأسطول سيارات صيانة مجهز بالكامل للوصول السريع وإتمام الإصلاح داخل المنزل.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-zinc-800 grid grid-cols-2 gap-3 text-xs text-zinc-300">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-red-500"></i>
+                                <span>صيانة منزلية فورية</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-red-500"></i>
+                                <span>فنيون متخصصون</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-red-500"></i>
+                                <span>ضمان معتمد على الإصلاح</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-red-500"></i>
+                                <span>دعم فني متواصل</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Trigger Button -->
+                    <div class="text-left pt-1">
+                        <button onclick="openPrivacyModal()" class="text-xs text-zinc-400 hover:text-red-400 underline font-semibold transition-colors">
+                            <i class="fa-solid fa-shield-cat ml-1"></i> سياسة الخصوصية والأمان (بدون ملفات تعريف الارتباط Cookies)
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-zinc-400 py-10 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-800">
+
+                <!-- Branding in Footer -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-zinc-900 to-red-600 text-white flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <div>
+                        <span class="text-white font-extrabold block text-lg brand-logo-text" dir="ltr">alwaha <span class="text-red-500">service</span></span>
+                        <span class="text-xs text-zinc-400">مركز صيانة وتجديد الأجهزة المنزلية المستقل</span>
+                    </div>
+                </div>
+
+                <!-- Maintenance Manager Badge -->
+                <div class="bg-gradient-to-r from-red-600/10 via-red-600/20 to-red-600/10 border border-red-600/40 px-5 py-2.5 rounded-2xl text-red-300 text-sm font-semibold flex items-center gap-2.5 shadow-inner">
+                    <i class="fa-solid fa-user-tie text-red-500 text-base"></i>
+                    <span>مدير الصيانة: احمد عادل ابراهيم الكندري</span>
+                </div>
+
+                <!-- Quick Hotline Call Footer -->
+                <a href="tel:19081" class="text-red-500 font-bold text-2xl font-mono hover:text-white transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-phone-volume text-sm"></i>
+                    <span>19081</span>
+                </a>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+                <p>© 2026 جميع الحقوق محفوظة - <span class="brand-logo-text font-bold text-zinc-300" dir="ltr">alwaha service</span> لخدمات صيانة وتجديد الأجهزة المنزلية.</p>
+                <div class="flex gap-4">
+                    <button onclick="openPrivacyModal()" class="hover:text-zinc-300 transition-colors">سياسة الخصوصية (Cookie-Free)</button>
+                    <span>•</span>
+                    <a href="#disclaimer-section" class="hover:text-zinc-300 transition-colors">التنويه المستقل</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY HORIZONTAL BOTTOM BAR FOR MOBILE DEVICES -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800 px-2 py-2 shadow-2xl">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <a href="tel:19081" class="shrink-0 bg-red-600 text-white px-3 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span class="font-mono">19081</span>
+            </a>
+            <a href="https://wa.me/201102670999" target="_blank" class="shrink-0 bg-white text-zinc-950 px-3 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-brands fa-whatsapp text-red-600"></i>
+                <span class="font-mono">01102670999</span>
+            </a>
+            <a href="tel:01035703366" class="shrink-0 bg-zinc-800 text-white px-2.5 py-2 rounded-xl font-semibold text-xs font-mono border border-zinc-700">01035703366</a>
+            <a href="tel:01226439866" class="shrink-0 bg-zinc-800 text-white px-2.5 py-2 rounded-xl font-semibold text-xs font-mono border border-zinc-700">01226439866</a>
+            <a href="tel:01227435877" class="shrink-0 bg-zinc-800 text-white px-2.5 py-2 rounded-xl font-semibold text-xs font-mono border border-zinc-700">01227435877</a>
+            <a href="tel:01035604477" class="shrink-0 bg-zinc-800 text-white px-2.5 py-2 rounded-xl font-semibold text-xs font-mono border border-zinc-700">01035604477</a>
+        </div>
+    </div>
+
+
+    <!-- DYNAMIC APPLIANCE MODAL -->
+    <div id="applianceModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-zinc-800 rounded-3xl max-w-2xl w-full shadow-2xl border border-zinc-200 overflow-hidden relative my-8 animate-float">
+
+            <!-- Close Button -->
+            <button onclick="closeApplianceModal()" class="absolute top-4 left-4 z-10 w-10 h-10 bg-zinc-950/80 hover:bg-red-600 text-white rounded-full flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Header Image -->
+            <div class="h-56 relative overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-900/40 to-transparent flex items-end p-6">
+                    <div>
+                        <span id="modalBadge" class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-lg mb-2 inline-block">alwaha service</span>
+                        <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white">عنوان الجهاز</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body Content -->
+            <div class="p-6 space-y-5">
+                <div>
+                    <h3 class="text-base font-bold text-zinc-950 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-wrench text-red-600"></i> أبرز الأعطال والحلول التي نقدمها:
+                    </h3>
+                    <ul id="modalFaults" class="space-y-2 text-sm text-zinc-700 font-normal">
+                        <!-- Dynamic List -->
+                    </ul>
+                </div>
+
+                <div class="bg-red-50 p-4 rounded-2xl border border-red-200">
+                    <h4 class="font-bold text-zinc-950 text-sm mb-1">خدمة التجديد الشاملة</h4>
+                    <p id="modalRenewal" class="text-xs text-zinc-800 leading-relaxed font-normal"></p>
+                </div>
+
+                <!-- Modal Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a href="tel:19081" class="flex-1 bg-zinc-950 hover:bg-zinc-800 text-white font-bold py-3 px-4 rounded-xl text-center shadow flex items-center justify-center gap-2 text-sm transition-all">
+                        <i class="fa-solid fa-phone-flip text-red-500"></i>
+                        <span>اتصل بالخط الساخن 19081</span>
+                    </a>
+                    <a id="modalWaBtn" href="#" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-center shadow flex items-center justify-center gap-2 text-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>حجز طلب صيانة</span>
+                    </a>
+                    <button onclick="closeApplianceModal()" class="sm:w-auto bg-zinc-200 hover:bg-zinc-300 text-zinc-900 font-semibold py-3 px-5 rounded-xl text-xs transition-colors">
+                        العودة للرئيسية
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- COOKIE-FREE PRIVACY POLICY MODAL -->
+    <div id="privacyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white text-zinc-800 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-zinc-200 relative">
+            <button onclick="closePrivacyModal()" class="absolute top-4 left-4 w-9 h-9 bg-zinc-100 hover:bg-red-600 hover:text-white text-zinc-700 rounded-full flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4 text-red-600">
+                <i class="fa-solid fa-shield-halved text-3xl"></i>
+                <h3 class="text-xl font-bold text-zinc-950">سياسة الخصوصية (تصفح آمن 100% بدون كوكيز)</h3>
+            </div>
+
+            <div class="space-y-3 text-sm text-zinc-700 leading-relaxed font-normal">
+                <p class="bg-red-50 text-zinc-950 p-3 rounded-xl border border-red-200 font-semibold">
+                    <i class="fa-solid fa-check-circle text-red-600 ml-1"></i> نؤكد تماماً أن موقع <span class="brand-logo-text font-extrabold" dir="ltr">alwaha service</span> خالي 100% من ملفات تعريف الارتباط (Cookies) وأدوات التتبع الإعلاني.
+                </p>
+                <p>
+                    نحن نحترم خصوصية جميع زوارنا الكرام، وعليه:
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-xs">
+                    <li>لا نقوم بحفظ أو تخزين أي بيانات شخصية في متصفحك.</li>
+                    <li>بيانات النموذج الخاص بحجز الصيانة تُستخدم فقط لتنسيق نص الرسالة وتحويلك فوراً إلى محادثة الواتساب الخاصة بك.</li>
+                    <li>لا يتم مشاركة بياناتك أو رقم هاتفك مع أي جهات خارجية مطلقاً.</li>
+                </ul>
+            </div>
+
+            <div class="mt-6 text-left">
+                <button onclick="closePrivacyModal()" class="bg-zinc-950 text-white font-semibold px-6 py-2.5 rounded-xl text-sm hover:bg-red-600 transition-colors">
+                    إغلاق ومتابعة التصفح
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Data for Appliance Hash Views
+        const appliancesData = {
+            'refrigerators': {
+                title: 'صيانة وتجديد الثلاجات - alwaha service',
+                badge: 'قسم الثلاجات والتبريد',
+                image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'تسريب مياه داخل الثلاجة أو أسفل الفريزر.',
+                    'ضعف التبريد في الرفوف السفلى مع تجميد في الفريزر.',
+                    'توقف المحرك (الكمبروسر) عن العمل أو إصدار صوت عالٍ.',
+                    'تكون ثلج غير مرغوب فيه في ثلاجات النوفروست.',
+                    'تلف الجلدة العازلة للأبواب واستهلاك كهرباء زائد.'
+                ],
+                renewal: 'تشمل خدمة تجديد الثلاجات إعادة شحن الفريون، تنظيف المواسير، تغيير الثرموستات، وإعادة معالجة الهيكل الخارجي.'
+            },
+            'washing-machines': {
+                title: 'صيانة وتجديد غسالات الملابس - alwaha service',
+                badge: 'قسم غسالات الملابس',
+                image: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'عدم سحب المياه أو توقف الغسالة منتصف البرنامج.',
+                    'عدم عصر الملابس وخروجها مبللة بالكامل.',
+                    'إصدار صوت اهتزاز حاد أو ضوضاء أثناء دورة العصر.',
+                    'عطل باب الغسالة وعدم فتح القفل التلقائي.',
+                    'أعطال الكارت الإلكتروني وتوقف لوحة التحكم.'
+                ],
+                renewal: 'نقدم خدمة التجديد لغسالات الملابس عبر تغيير المساعدين، تغيير الرومان بلي، وإصلاح الحلة الداخلية والخارجية.'
+            },
+            'deep-freezers': {
+                title: 'صيانة وتجديد الديب فريزر - alwaha service',
+                badge: 'قسم الديب فريزر',
+                image: 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'توقف التجميد المفاجئ وانصهار الأطعمة.',
+                    'تراكم كثيف للثلج بالرغم من نظام النوفروست.',
+                    'استمرار عمل الموتور بدون توقف وسخونة الجوانب.',
+                    'عطل إنذار الحرارة وتغير درجات التبريد.'
+                ],
+                renewal: 'إعادة بناء دورة التبريد بالكامل، استبدال حساسات الديفروست، معالجة الصدأ وتغيير جوان الأبواب.'
+            },
+            'dishwashers': {
+                title: 'صيانة غسالات الأطباق - alwaha service',
+                badge: 'قسم غسالات الأطباق',
+                image: 'https://images.unsplash.com/photo-1585837575652-267c041d77d4?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'عدم تنظيف الأطباق بشكل جيد وظهور رواسب.',
+                    'توقف تسخين المياه أثناء دورة الغسيل.',
+                    'تسريب المياه من أسفل الباب.',
+                    'انسداد طلمبة الطرد وصعوبة تصريف المياه.'
+                ],
+                renewal: 'تنظيف وتسليك طلمبات المياه، إصلاح وتغيير هيتر التسخين، وتجديد الفلاتر الداخلية.'
+            },
+            'dryers': {
+                title: 'صيانة وتجديد المجففات (دراير) - alwaha service',
+                badge: 'قسم مجففات الملابس',
+                image: 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'دوران الحلة دون خروج حرارة للتجفيف.',
+                    'قطع سير الدوران وتوقف الحلة تماماً.',
+                    'انبعاث رائحة حرارة أو توقف المفتاح الحراري.'
+                ],
+                renewal: 'تغيير السير والمحركات، تنظيف مجاري الهواء والمكثف، وإعادة ضبط ثرموستات الأمان.'
+            },
+            'heaters': {
+                title: 'صيانة سخانات المياه - alwaha service',
+                badge: 'قسم السخانات',
+                image: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'عدم إشعال سخان الغاز تلقائياً عند فتح المياه.',
+                    'تسريب مياه من الخزان الداخلي للسخان الكهربائي.',
+                    'توقف تسخين المياه أو انخفاض درجة الحرارة.',
+                    'عطل صمام الأمان والرداد.'
+                ],
+                renewal: 'تغيير جلدة الرداخ وفونيات الغاز، استبدال الهيتر الشمعي للكهرباء مع صيانة العوازل.'
+            },
+            'ovens': {
+                title: 'صيانة وتجديد البوتاجازات والأفران - alwaha service',
+                badge: 'قسم البوتاجازات والأفران',
+                image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'انسداد عيون البوتاجاز وضعف الشعلة.',
+                    'انطفاء الفرن بمجرد ترك المفتاح.',
+                    'عطل الإشعال الذاتي لمفاتيح البوتاجاز.',
+                    'كسر أو عدم إغلاق باب الفرن بشكل محكم.'
+                ],
+                renewal: 'تسليك واستبدال الفونيات، تغيير مفصلات الأبواب وتجديد زجاج الفرن الحراري مع تغيير مفاتيح الإشعال.'
+            },
+            'air-conditioners': {
+                title: 'صيانة وتجديد التكييفات - alwaha service',
+                badge: 'قسم التكييفات والتبريد',
+                image: 'https://images.unsplash.com/photo-1631545806609-c2b999c8f4c6?auto=format&fit=crop&w=800&q=80',
+                faults: [
+                    'ضعف التبريد أو خروج هواء ساخن من الوحدة الداخلية.',
+                    'تسريب مياه من الوحدة الداخلية داخل الغرفة.',
+                    'صدور أصوات مزعجة من المروحة أو الوحدة الخارجية.',
+                    'توقف التكييف عن الاستجابة للريموت أو ظهور أكواد أعطال.'
+                ],
+                renewal: 'غسيل وتنظيف شامل للوحدتين الداخلية والخارجية، فحص ضغط الفريون وإعادة الشحن، وصيانة الكارت الإلكتروني.'
+            }
+        };
+
+        // Open Appliance Modal
+        function openApplianceModal(key) {
+            const data = appliancesData[key];
+            if (!data) return;
+
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalBadge').innerText = data.badge;
+            document.getElementById('modalImage').src = data.image;
+            document.getElementById('modalImage').alt = data.title;
+
+            const faultsList = document.getElementById('modalFaults');
+            faultsList.innerHTML = '';
+            data.faults.forEach(f => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `<i class="fa-solid fa-check text-red-600 mt-1"></i> <span>${f}</span>`;
+                faultsList.appendChild(li);
+            });
+
+            document.getElementById('modalRenewal').innerText = data.renewal;
+
+            const waText = encodeURIComponent(`السلام عليكم، أرغب في حجز صيانة أو تجديد لجهاز: ${data.title}`);
+            document.getElementById('modalWaBtn').href = `https://wa.me/201102670999?text=${waText}`;
+
+            document.getElementById('applianceModal').classList.remove('hidden');
+            document.getElementById('applianceModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Appliance Modal
+        function closeApplianceModal() {
+            document.getElementById('applianceModal').classList.add('hidden');
+            document.getElementById('applianceModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            history.pushState("", document.title, window.location.pathname + window.location.search);
+        }
+
+        // Hash Navigation Listener
+        window.addEventListener('hashchange', checkHash);
+        window.addEventListener('load', checkHash);
+
+        function checkHash() {
+            const hash = window.location.hash.replace('#', '');
+            if (appliancesData[hash]) {
+                openApplianceModal(hash);
+            } else if (hash === 'privacy') {
+                openPrivacyModal();
+            }
+        }
+
+        // WhatsApp Booking Dynamic Form Submission
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const appliance = document.getElementById('applianceType').value;
+            const location = document.getElementById('custLocation').value.trim();
+            const issue = document.getElementById('custIssue').value.trim();
+
+            const message = `طلب صيانة جديد - alwaha service:\n` +
+                            `---------------------------\n` +
+                            `👤 الاسم: ${name}\n` +
+                            `📱 الهاتف: ${phone}\n` +
+                            `🛠️ نوع الجهاز: ${appliance}\n` +
+                            `📍 المحافظة / المنطقة: ${location}\n` +
+                            `📝 وصف العطل: ${issue}\n` +
+                            `---------------------------\n` +
+                            `الخط الساخن: 19081`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/201102670999?text=${encodedMessage}`;
+
+            window.open(waUrl, '_blank');
+        }
+
+        // FAQ Toggle Accordion
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Privacy Modal Functions
+        function openPrivacyModal() {
+            document.getElementById('privacyModal').classList.remove('hidden');
+            document.getElementById('privacyModal').classList.add('flex');
+        }
+
+        function closePrivacyModal() {
+            document.getElementById('privacyModal').classList.add('hidden');
+            document.getElementById('privacyModal').classList.remove('flex');
+            if (window.location.hash === '#privacy') {
+                history.pushState("", document.title, window.location.pathname + window.location.search);
+            }
+        }
+    </script>
+</body>
+</html>
